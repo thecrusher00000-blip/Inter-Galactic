@@ -28,6 +28,13 @@ const epoxyDistPath = path.join(
   "epoxy-transport",
   "dist",
 );
+const analyticsDistPath = path.join(
+  __dirname,
+  "node_modules",
+  "@vercel",
+  "analytics",
+  "dist",
+);
 const PORT = process.env.PORT || 8080;
 const cache = new Map();
 const CACHE_TTL = 30 * 24 * 60 * 60 * 1000; // Cache for 30 Days
@@ -118,6 +125,7 @@ app.use(express.static(path.join(__dirname, "static")));
 app.use("/ca", cors({ origin: true }));
 app.use("/bm", express.static(baremuxPath, transportStaticOptions));
 app.use("/ep", express.static(epoxyDistPath, transportStaticOptions));
+app.use("/va", express.static(analyticsDistPath, transportStaticOptions));
 
 const routes = [
   { path: "/b", file: "apps.html" },
